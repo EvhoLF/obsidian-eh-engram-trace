@@ -1,0 +1,10 @@
+{
+	"id": "eh-engram-trace",
+	"name": "EH Engram Trace",
+	"version": "1.2.2",
+	"minAppVersion": "0.15.0",
+	"description": "Visual day timelines, hatched progress bars and GitHub-style heatmaps. Activity logger with daily note integration.",
+	"author": "EvhoLF (Chistoedov M.)",
+	"authorUrl": "https://github.com/EvhoLF",
+	"isDesktopOnly": false
+}

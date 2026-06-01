@@ -1,0 +1,735 @@
+/* ─── EH Engram Trace — Plugin Styles ───────────────────────────────────── */
+
+.tracker-container {
+  margin: 0.5em 0 1em;
+  font-family: var(--font-monospace);
+}
+
+/* ─── Title ──────────────────────────────────────────────────────────────── */
+
+.tracker-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ─── Stats ──────────────────────────────────────────────────────────────── */
+
+.tracker-stats {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Bar ────────────────────────────────────────────────────────────────── */
+
+.tracker-bar-wrap {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 0.5px solid var(--background-modifier-border);
+  margin-bottom: 4px;
+  background: transparent;
+}
+
+.tracker-bar-wrap.tracker-no-frame { border-color: transparent }
+
+.tracker-empty-bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.tracker-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+/* ─── Ticks ──────────────────────────────────────────────────────────────── */
+
+.tracker-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  margin-bottom: 8px;
+}
+
+.tracker-tick {
+  font-size: 9px;
+  color: var(--text-faint);
+}
+
+/* ─── Percent row ────────────────────────────────────────────────────────── */
+
+.tracker-pct-row {
+  position: relative;
+  height: 14px;
+  margin-bottom: 6px;
+}
+
+.tracker-pct-label {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 600;
+  top: 0;
+}
+
+/* ─── Legend ─────────────────────────────────────────────────────────────── */
+
+.tracker-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tracker-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tracker-swatch {
+  width: 18px;
+  height: 11px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.tracker-swatch canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Heatmap ────────────────────────────────────────────────────────────── */
+
+.tracker-heatmap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.tracker-heatmap .tracker-title,
+.tracker-heatmap .tracker-stats {
+  align-self: flex-start;
+  width: 100%;
+}
+
+/* Controls row: left=[year nav + switcher]  right=[legend] */
+.tracker-hm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6px;
+  gap: 8px;
+}
+
+.tracker-hm-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tracker-hm-year-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tracker-hm-year-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 30px;
+  text-align: center;
+}
+
+/* Year nav buttons — same visual weight as 11px text */
+.ehht-btn-year {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  height: 16px;
+  font-size: 9px;
+  line-height: 1;
+  border-radius: 3px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.ehht-btn-year:hover:not(:disabled) {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.ehht-btn-year-disabled,
+.ehht-btn-year:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tracker-hm-switcher {
+  display: flex;
+  align-items: center;
+}
+
+/* Custom select for metric switcher */
+.ehht-hm-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ehht-hm-metric-select {
+  font-size: 11px;
+  font-family: var(--font-monospace);
+  padding: 1px 20px 1px 6px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23888'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 5px center;
+  background-size: 7px 5px;
+}
+
+.ehht-hm-metric-select:focus {
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+.ehht-hm-metric-select option {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  padding: 4px 8px;
+}
+
+/* Legend — right side of controls row */
+.tracker-hm-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+.tracker-hm-legend-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+/* Grid */
+.tracker-hm-grid {
+  align-self: center;
+}
+
+.tracker-hm-month-row {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 3px;
+  align-items: center;
+}
+
+.tracker-hm-month-label {
+  width: 18px;
+  font-size: 9px;
+  color: var(--text-faint);
+  text-align: left;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tracker-hm-row {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.tracker-hm-day-label {
+  width: 18px;
+  font-size: 9px;
+  color: var(--text-faint);
+  text-align: right;
+  flex-shrink: 0;
+  padding-right: 2px;
+}
+
+.tracker-hm-cell {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  transition: transform 0.1s, outline 0.1s;
+  cursor: default;
+  background: var(--background-modifier-hover);
+}
+
+.tracker-hm-cell:not(.tracker-hm-future):hover {
+  transform: scale(1.25);
+  outline: 1.5px solid var(--interactive-accent);
+  z-index: 2;
+  position: relative;
+}
+
+.tracker-hm-future {
+  opacity: 0.2;
+  background: transparent !important;
+  border: 0.5px dashed var(--background-modifier-border);
+}
+
+/* ─── Day / progress shared ──────────────────────────────────────────────── */
+
+.tracker-day-timeline,
+.tracker-progress-bar {
+  user-select: none;
+}
+
+/* ─── Dark mode ──────────────────────────────────────────────────────────── */
+
+.theme-dark .tracker-bar-wrap         { border-color: rgba(255, 255, 255, 0.1) }
+.theme-dark .tracker-hm-cell          { background: rgba(255, 255, 255, 0.04) }
+
+/* ═══════════════════════════════════════════════════════════════════════════ */
+/* ─── View-mode placeholder ─────────────────────────────────────────────── */
+
+.ehht-view-placeholder {
+  font-size: 11px;
+  color: var(--text-faint);
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px dashed var(--background-modifier-border);
+  letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════ */
+/* ─── Activity Logger Modal ─────────────────────────────────────────────── */
+
+.ehht-logger-modal .modal-content {
+  padding: 20px;
+  width: min(960px, 92vw);
+  max-width: 960px;
+  min-width: 520px;
+}
+
+.ehht-log-workspace h2,
+.ehht-logger-modal h2 {
+  margin-top: 0;
+  font-size: 18px;
+  color: var(--text-normal);
+}
+
+/* ─── Form ───────────────────────────────────────────────────────────────── */
+
+.ehht-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.ehht-form-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ehht-type-row   { flex: 1 1 170px }
+.ehht-custom-row { flex: 1 1 170px }
+.ehht-color-row  { flex: 0 0 74px  }
+.ehht-note-row   { flex: 3 1 260px }
+
+.ehht-time-row {
+  flex: 2 1 330px;
+  display: grid;
+  grid-template-columns: minmax(86px, 1fr) auto minmax(86px, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.ehht-time-row label { grid-column: 1 / -1 }
+
+.ehht-form-row label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ehht-form-row input[type="text"],
+.ehht-form-row input[type="time"],
+.ehht-form-row select {
+  flex: 1;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 13px;
+  color: var(--text-normal);
+  outline: none;
+}
+
+.ehht-color-row input[type="color"] {
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  padding: 2px;
+  background: var(--background-primary);
+}
+
+.ehht-form > .ehht-btn {
+  flex: 0 0 auto;
+  align-self: end;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.ehht-form-row input:focus,
+.ehht-form-row select:focus { border-color: var(--interactive-accent) }
+
+.ehht-select { cursor: pointer }
+.ehht-hidden { display: none !important }
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+
+.ehht-btn {
+  padding: 7px 14px;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.ehht-btn:hover { background: var(--background-modifier-hover) }
+
+.ehht-btn-primary {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.ehht-btn-primary:hover { background: var(--interactive-accent-hover) }
+
+.ehht-btn-sm {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ehht-btn-sm:hover { background: var(--background-modifier-hover); color: var(--text-normal) }
+
+.ehht-btn-finish { border-color: #22c55e44; color: #22c55e }
+.ehht-btn-finish:hover { background: #22c55e18 }
+.ehht-btn-del    { border-color: #ef444444; color: #ef4444 }
+.ehht-btn-del:hover { background: #ef444418 }
+
+/* ─── Entry list ─────────────────────────────────────────────────────────── */
+
+.ehht-entries { margin-top: 14px }
+
+.ehht-empty {
+  font-size: 12px;
+  color: var(--text-faint);
+  text-align: center;
+  padding: 12px;
+}
+
+.ehht-entry-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  margin-bottom: 6px;
+  transition: opacity 0.15s;
+}
+
+.ehht-entry-row.ehht-done { opacity: 0.55 }
+
+.ehht-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 10px;
+  margin-top: 10px;
+}
+
+.ehht-entry-info {
+  flex: 1 1 620px;
+  min-width: 0;
+}
+
+.ehht-entry-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.ehht-entry-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+}
+
+.ehht-entry-note {
+  font-size: 11px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ehht-entry-label-input {
+  min-width: 0;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.ehht-entry-color-input {
+  width: 34px;
+  height: 28px;
+  min-width: 34px !important;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 2px;
+  background: transparent;
+}
+
+.ehht-entry-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+
+.ehht-entry-edit-grid input,
+.ehht-entry-edit-grid select {
+  min-width: 0;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 12px;
+  color: var(--text-normal);
+}
+
+.ehht-entry-label-input:focus,
+.ehht-entry-edit-grid input:focus,
+.ehht-entry-edit-grid select:focus { outline: none; border-color: var(--interactive-accent) }
+
+.ehht-entry-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  justify-content: flex-end;
+  margin-left: auto;
+  margin-top: 1px;
+}
+
+/* ─── Settings: activity list with drag ──────────────────────────────────── */
+
+.ehht-settings-act-list { margin-bottom: 12px }
+
+.ehht-act-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+
+/* Child activity — indented under its group */
+.ehht-act-child {
+  padding-left: 22px;
+  background: var(--background-secondary);
+  border-left: 2px solid var(--background-modifier-border);
+  margin-left: 8px;
+  border-radius: 0 4px 4px 0;
+}
+
+.ehht-act-row.ehht-drag-over  { background: var(--background-modifier-hover) }
+.ehht-act-row.ehht-dragging   { opacity: 0.4 }
+
+.ehht-drag-handle {
+  cursor: grab;
+  color: var(--text-faint);
+  font-size: 14px;
+  padding: 0 2px;
+  user-select: none;
+  line-height: 1;
+}
+
+.ehht-drag-handle:active { cursor: grabbing }
+
+/* Group badge on group rows */
+.ehht-group-badge {
+  font-size: 8px;
+  color: var(--text-faint);
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid var(--background-modifier-border);
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.ehht-group-badge--is-group {
+  color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Make-group toggle button */
+.ehht-btn-make-group {
+  font-size: 10px !important;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+.ehht-btn-make-group:hover { opacity: 1 }
+
+/* Group membership chips row */
+.ehht-groups-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Individual group chip */
+.ehht-group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  padding: 1px 5px 1px 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ehht-group-chip-rm {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-faint);
+  line-height: 1;
+  padding: 0 1px;
+  border-radius: 50%;
+  transition: color 0.1s, background 0.1s;
+}
+.ehht-group-chip-rm:hover {
+  color: var(--text-error);
+  background: var(--background-modifier-error);
+}
+
+/* "Add to group" dropdown */
+.ehht-act-parent-sel {
+  font-size: 10px;
+  padding: 1px 4px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-faint);
+  cursor: pointer;
+  max-width: 110px;
+  flex-shrink: 0;
+}
+
+.ehht-act-parent-sel:focus { outline: none; border-color: var(--interactive-accent) }
+
+.ehht-act-row input[type="text"] {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.ehht-act-row input[type="text"]:focus { outline: none; border-color: var(--interactive-accent) }
+
+.ehht-act-row input[type="color"] {
+  width: 32px;
+  height: 28px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px;
+  background: transparent;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 560px) {
+  .ehht-logger-modal .modal-content { min-width: 0; width: 94vw }
+  .ehht-form { flex-direction: column; align-items: stretch }
+  .ehht-time-row { grid-template-columns: 1fr auto }
+  .ehht-entry-edit-grid { grid-template-columns: 1fr }
+  .ehht-entry-actions { width: 100%; margin-left: 18px; justify-content: flex-start; flex-wrap: wrap }
+}

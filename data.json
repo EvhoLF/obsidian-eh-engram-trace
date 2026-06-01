@@ -1,0 +1,234 @@
+{
+	"defaultHatchSpacing": 7,
+	"defaultHatchAngle": 30,
+	"defaultHatchWidth": 1,
+	"defaultShowStats": false,
+	"defaultShowLegend": true,
+	"defaultShowTicks": true,
+	"defaultBarHeight": 40,
+	"defaultHeatmapMode": "year",
+	"defaultHeatmapShowSwitcher": true,
+	"activityTypes": [
+		{
+			"id": "sleep",
+			"label": "Сон",
+			"color": "#3438b7",
+			"icon": "🛏️",
+			"groupIds": ["rest_necessary"]
+		},
+		{
+			"id": "rest",
+			"label": "Отдых",
+			"color": "#37d79a",
+			"icon": "☕",
+			"isGroup": true
+		},
+		{
+			"id": "shorts",
+			"label": "Видео Shorts",
+			"color": "#2d9a67",
+			"icon": "📱",
+			"groupIds": ["rest_necessary", "rest"]
+		},
+		{
+			"id": "video",
+			"label": "Видео",
+			"color": "#2bb675",
+			"icon": "📺",
+			"groupIds": ["rest_necessary", "rest"]
+		},
+		{
+			"id": "video_smart",
+			"label": "Видео умные",
+			"color": "#49d0b9",
+			"icon": "🎓",
+			"groupIds": ["rest_necessary", "rest"]
+		},
+		{
+			"id": "walk",
+			"label": "Прогулка",
+			"color": "#34d399",
+			"icon": "🚶",
+			"groupIds": ["rest_necessary", "rest"]
+		},
+		{
+			"id": "reading",
+			"label": "Чтение",
+			"color": "#a59eff",
+			"icon": "📚",
+			"groupIds": ["learning"]
+		},
+		{
+			"id": "rest_necessary",
+			"label": "Отдых необходимый ",
+			"color": "#5c61ff",
+			"icon": "😴",
+			"isGroup": true
+		},
+		{
+			"id": "learning",
+			"label": "Обучение",
+			"color": "#84a1f5",
+			"icon": "🧠",
+			"isGroup": true
+		},
+		{
+			"id": "english",
+			"label": "Английский",
+			"color": "#60a5fa",
+			"icon": "🇬🇧",
+			"groupIds": ["learning"]
+		},
+		{
+			"id": "coding",
+			"label": "Код",
+			"color": "#ab6cf9",
+			"icon": "💻",
+			"isGroup": true
+		},
+		{
+			"id": "programming_theory",
+			"label": "Программирование теория",
+			"color": "#9b4ef9",
+			"icon": "📖",
+			"groupIds": ["coding", "learning"]
+		},
+		{
+			"id": "react_theory",
+			"label": "React теория",
+			"color": "#58c4dc",
+			"icon": "⚛️",
+			"groupIds": ["coding", "learning"]
+		},
+		{
+			"id": "angular_theory",
+			"label": "Angular теория",
+			"color": "#e23267",
+			"icon": "🅰️",
+			"groupIds": ["coding", "learning"]
+		},
+		{
+			"id": "code_problems",
+			"label": "Code Problems",
+			"color": "#ee7e4f",
+			"icon": "🧩",
+			"groupIds": ["coding"]
+		},
+		{
+			"id": "creativity",
+			"label": "Творчество",
+			"color": "#e9589e",
+			"icon": "🎨",
+			"isGroup": true
+		},
+		{
+			"id": "guitar",
+			"label": "Гитара",
+			"color": "#e63775",
+			"icon": "🎸",
+			"groupIds": ["creativity"]
+		},
+		{
+			"id": "work",
+			"label": "Работа",
+			"color": "#eea34f",
+			"icon": "💼",
+			"groupIds": ["deal"]
+		},
+		{
+			"id": "eat",
+			"label": "Есть",
+			"color": "#ef252f",
+			"icon": "🍽️",
+			"groupIds": ["routine"]
+		},
+		{
+			"id": "cooking",
+			"label": "Готовка",
+			"color": "#c11f27",
+			"icon": "🍳",
+			"groupIds": ["deal"]
+		},
+		{
+			"id": "sport",
+			"label": "Спорт",
+			"color": "#f25731",
+			"icon": "🏋️",
+			"isGroup": true
+		},
+		{
+			"id": "communication",
+			"label": "Общение",
+			"color": "#ee878c",
+			"icon": "💬"
+		},
+		{
+			"id": "obsidian",
+			"label": "Obsidian",
+			"color": "#7c3aed",
+			"icon": "📝"
+		},
+		{
+			"id": "planning",
+			"label": "Планирование",
+			"color": "#78716C",
+			"icon": "📅"
+		},
+		{
+			"id": "road",
+			"label": "Дорога",
+			"color": "#949dad",
+			"icon": "🚗"
+		},
+		{
+			"id": "misc",
+			"label": "Ерунда",
+			"color": "#6b7280",
+			"icon": "🤷"
+		},
+		{
+			"id": "forgot",
+			"label": "Забыл",
+			"color": "#52525b",
+			"icon": "❓"
+		},
+		{
+			"id": "deal_family",
+			"label": "Дела семейные",
+			"color": "#f99280",
+			"icon": "👨‍👩‍👧",
+			"groupIds": ["b2fbj8q", "deal"]
+		},
+		{
+			"id": "deal",
+			"label": "Дела",
+			"color": "#fbca93",
+			"icon": "💼",
+			"isGroup": true
+		},
+		{
+			"id": "shower",
+			"label": "Душ",
+			"color": "#494fee",
+			"icon": "🛁",
+			"groupIds": ["routine"]
+		},
+		{
+			"id": "cleaning",
+			"label": "Уборка",
+			"color": "#d08025",
+			"icon": "🧹",
+			"groupIds": ["deal"]
+		},
+		{
+			"id": "routine",
+			"label": "Рутина",
+			"color": "#8c179b",
+			"icon": "🔄",
+			"isGroup": true
+		}
+	],
+	"dailyNoteFolder": "01 Daily",
+	"dailyNoteDateFormat": "YYYY-MM-DD",
+	"activityEntryKey": "ehht-entries"
+}
